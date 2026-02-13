@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(180deg, #ffd6e7, #fff0f6);
+  overflow-x: hidden;
+}
+
+h1 { margin-top: 60px; font-size: 34px; }
+
+img { width: 200px; border-radius: 15px; margin-top: 20px; }
+
+.btn {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: absolute;
+  transition: transform 0.2s;
+}
+
+#yes { background:#ff4d6d; color:white; left:38%; }
+#no { background:gray; color:white; left:55%; }
+
+/* hati */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* getar */
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-2px,2px); }
+  50% { transform: translate(2px,-2px); }
+  75% { transform: translate(-2px,1px); }
+  100% { transform: translate(0,0); }
+}
+
+.shake { animation: shake 0.4s infinite; }
+
+.letter {
+  max-width: 700px;
+  margin: 80px auto;
+  font-size: 20px;
+  line-height: 1.6;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title"></h1>
+<img src="foto.jpg">
+
+<button id="yes" class="btn">Yes 💖</button>
+<button id="no" class="btn">No</button>
+
+<audio id="music" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yourName = "Your Baby";
+const crushName = "Abdullah Mohammed Ahmed Bafadel";
+
+// GANTI NOMOR → pakai 62 tanpa +
+const whatsappLink = "https://wa.me/628xxxxxxxxxx?text=I%20choose%20you%20❤️";
+
+document.getElementById("title").innerText =
+  crushName + ", will you be my Valentine? 💕";
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("music");
+
+let scale = 1;
+
+noBtn.addEventListener("click", () => {
+  const x = Math.random() * window.innerWidth * 0.8;
+  const y = Math.random() * window.innerHeight * 0.8;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  scale += 0.25;
+  yesBtn.style.transform = `scale(${scale})`;
+});
+
+yesBtn.addEventListener("click", () => {
+  music.play();
+
+  document.body.innerHTML = `
+  <div class="letter">
+    <h1>Untuk ${crushName} 💗</h1>
+
+    <p>Dear My love of my life,</p>
+
+    <p>
+    To you, standing far away from me, separated by thousands of kilometers,
+    yet somehow living in every beat of my heart.
+    </p>
+
+    <p>
+    Thank you for staying with me this far. Thank you for holding my hand even when it’s hard,
+    for becoming a home for all my worries, my chaos, and every small piece of me.
+    Thank you for loving me while knowing I am far from perfect.
+    </p>
+
+    <p>
+    I’m sorry I haven’t become the version of myself that you truly deserve.
+    I’m sorry if my love still feels smaller than what you give to me.
+    And I’m sorry you must face my moods — my pessimistic thoughts, my impatience,
+    my endless complaints, the weight I carry, my tears, and the many flaws
+    I am still learning to fix.
+    </p>
+
+    <p>
+    Through every storm that I sometimes bring into our sky, you stay.
+    And that means more than I could ever explain.
+    </p>
+
+    <p>
+    These months with you have been a journey of highs and lows, laughter and breakdowns,
+    warm hugs through a cold distance. It is not easy — loving me is not easy —
+    but you are still here.
+    </p>
+
+    <p>Thank you. From the deepest part of my heart, thank you.</p>
+
+    <p>
+    I am so grateful you walked into my life and painted it with colors
+    I never knew existed. You are, and will always be,
+    the most beautiful gift I have ever received.
+    </p>
+
+    <p>Your baby 💗</p>
+
+    <div id="overlay" style="
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.8);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      opacity:0;
+      color:white;
+      text-align:center;
+      padding:20px;
+    ">
+      <p id="line1" style="opacity:0;">And if you still choose me...</p>
+      <p id="line2" style="opacity:0; margin-top:15px;">
+        after the distance, the flaws, the storms, and everything in between…
+      </p>
+
+      <!-- FOTO MUNCUL -->
+      <img id="photo" src="foto.jpg"
+        style="opacity:0; width:150px; border-radius:15px; margin-top:20px;">
+
+      <h2 id="bigQuestion" style="opacity:0; margin-top:30px; font-size:36px;">
+        Will you be my Valentine? 💕
+      </h2>
+
+      <button id="finalYes" style="
+        opacity:0;
+        margin-top:30px;
+        padding:20px 40px;
+        font-size:28px;
+        border:none;
+        border-radius:15px;
+        background:#ff4d6d;
+        color:white;
+        cursor:pointer;
+      ">
+        YES 💖
+      </button>
+    </div>
+  </div>
+  `;
+
+  // overlay muncul
+  setTimeout(() => {
+    const o = document.getElementById("overlay");
+    o.style.transition = "1.5s";
+    o.style.opacity = "1";
+  }, 5000);
+
+  // teks satu-satu
+  setTimeout(() => fade("line1"), 6500);
+  setTimeout(() => fade("line2"), 8000);
+
+  // foto muncul
+  setTimeout(() => fade("photo"), 9000);
+
+  // pertanyaan + getar
+  setTimeout(() => {
+    fade("bigQuestion");
+    document.getElementById("overlay").classList.add("shake");
+  }, 10000);
+
+  // tombol yes
+  setTimeout(() => fade("finalYes"), 11500);
+
+  // klik yes → buka WA
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "finalYes") {
+      window.location.href = whatsappLink;
+    }
+  });
+});
+
+function fade(id){
+  const el = document.getElementById(id);
+  el.style.transition = "1s";
+  el.style.opacity = "1";
+}
+
+// hati di awal
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
